@@ -1,0 +1,47 @@
+# Project instructions
+
+Fill with verified project facts. Keep project secrets out of the hub.
+
+## Scope and architecture
+
+- Purpose / users:
+- Approved requirements / sources:
+- Supported targets / versions:
+- Modules / dependency direction / ownership:
+- Public contracts / compatibility:
+
+## AI context
+
+- Toolkit version or revision:
+- Profile:
+- Mode: [personal link or portable snapshot]
+- Baseline path:
+- Applicable specialist rules: [exact paths]
+- Prompt / template paths:
+- Approved deviations: [ID, reason, evidence, approval]
+
+Load only the baseline, applicable rules and requested prompt. Ask for unavailable files. Do not assume links load automatically.
+
+## Build and verification
+
+- Build:
+- Targeted tests:
+- Full verification:
+- Format / lint:
+- Native / device checks or limits:
+- Documentation checks / sources:
+- Device-test policy / evidence environments:
+- Fixtures / evidence:
+
+Use actual commands and results.
+
+## Conventions
+
+- Kotlin / Compose / Gradle:
+- State / DI / errors:
+- Persistence / protocols / security:
+- Branch / commit / review:
+- Release / risk controls:
+- Maintained engineering records / evidence paths:
+
+Keep approved plans and verification evidence in the project.
