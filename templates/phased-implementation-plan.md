@@ -18,8 +18,9 @@ States: proposed / in progress / implemented / verified / partial / blocked. Mar
 ## Phase execution log
 
 Phase / date / owner:
-Implemented tasks / changed files / rationale:
-RED / GREEN / regression checks and actual results:
+Implemented tasks / change log link:
+Design / interface impact and verification report link:
+RED / GREEN / regression evidence links:
 Acceptance criteria verified / unverified:
 Deviations / pre-existing failures / risks:
 Open decisions / blockers:

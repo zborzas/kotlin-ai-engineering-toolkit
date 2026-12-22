@@ -28,6 +28,8 @@ A reported result is not an independently verified result. Apply DOC-003.
 Keep evidence for each run. Record missing RED evidence as UNVERIFIED and link any approved TEST-007 deviation.
 Historical evidence (revision and limits):
 Target coverage gaps (target / version / environment):
+SDD and IDD impact / changed paths or justified no impact:
+Engineering change log entry / path:
 Documentation / API contract checks:
 Unverified items and reasons:
 

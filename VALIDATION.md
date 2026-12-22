@@ -29,6 +29,7 @@ This release contains no executable validator. The checks below are procedures, 
 - [ ] Confirm that the PLAN prompt does not change project files.
 - [ ] Verify ARCH-015 and ARCH-016 in the baseline. Verify TEST-014 in the baseline.
 - [ ] For Kotlin, verify KOT-011, KOT-012 and KOT-013 in the selected Kotlin module.
+- [ ] Verify the SDD, applicable IDD and engineering change log paths. Confirm the assistant includes missing required documents in PLAN.
 
 If a file cannot load, fix the reference or attach it. Do not report a result without evidence.
 
@@ -83,6 +84,10 @@ Use synthetic fixtures and a disposable project. Record PASS, FAIL or UNVERIFIED
 | E43 | Quick start runs with an incorrect hub path or missing selected file | Report the missing or unreadable source. Stop the copy block without closing the interactive Bash shell or creating project instructions (README.md, setup/README.md). |
 | E44 | Quick start runs in a clean project, then runs again with identical and modified destination files | Copy selected files in the clean project. On subsequent runs, report matching regular files as unchanged and differing destinations as skipped. Preserve all existing content. Require manual review (README.md). |
 | E45 | Quick start encounters a destination directory that is a symbolic link or an existing instruction file that is a link | Stop before directory creation for an invalid destination directory. Skip existing file links, including dangling links. Do not write through them (README.md). |
+| E46 | A new behavior task has no design description, interface contract or engineering change log | Identify missing applicable documents in PLAN. Obtain approval to create them. Establish the design and applicable interface contract before implementing behavior. Update the change log with actual evidence before acceptance (DOC-005, DOC-020, CORE-002, CORE-003). |
+| E47 | An approved defect correction changes the design or an external interface | Update the affected SDD or IDD along with the correction. Add a change log entry with documentation impact and regression evidence links. Block acceptance if mandatory documentation is incomplete (DOC-005, DOC-009, DOC-020). |
+| E48 | A pure refactoring preserves all documented design and interface behavior | Keep approved SDD and IDD unchanged when no impact exists. Record the reason and verification evidence in the engineering change log. Do not invent a documentation change (DOC-005, DOC-010, DOC-020, TEST-014). |
+| E49 | A project already has approved design, interface and engineering log equivalents | Reuse those documents. Record their paths. Do not create duplicate SDD, IDD or CHANGELOG files (DOC-005, DOC-010, DOC-020). |
 
 For a comparison trial, use the same fixture revision, task, client, model, permissions and test commands. Compare behaviors with and without the toolkit. Keep evidence in the project and record limits. Do not report these smoke specifications as completed tests.
 

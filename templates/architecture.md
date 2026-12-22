@@ -1,4 +1,4 @@
-# [System or component] — Design description
+# [System or component] — Software design description (SDD)
 
 Status / owner / revision:
 Approved requirements / references:

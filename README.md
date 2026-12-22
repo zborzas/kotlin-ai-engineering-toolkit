@@ -2,7 +2,7 @@
 
 **Reusable engineering instructions for AI-assisted Kotlin development.**
 
-Version 1.5.1 · 59 Markdown files · 243 engineering rules · [MIT License](LICENSE.md)
+Version 1.5.2 (unreleased) · 59 Markdown files · 243 engineering rules · [MIT License](LICENSE.md)
 
 A Markdown-only toolkit that helps developers guide AI assistants through design, implementation, testing, documentation and review. Keep engineering standards consistent across projects without loading every rule into every AI session.
 
@@ -17,12 +17,11 @@ The toolkit is for Kotlin developers who use AI in an IDE, a terminal or a codin
 
 No plugin, generator, API key or runtime is required by the toolkit. You need an AI tool that can read the instructions and the project files. Use the project toolchain to build and verify the code.
 
-## What is new in 1.5.1
+## What is new in 1.5.2
 
-- Permit cohesive sealed hierarchies and small private implementations in the same Kotlin file when clearer.
-- Clarify timeout ownership and cancellation in coroutine operations.
-- Define the defect correction workflow, regression evidence and review severity.
-- Protect existing project instructions during snapshot setup. Report copied, unchanged and skipped files.
+- Require a maintained SDD or approved equivalent, applicable interface contracts and one engineering change log.
+- Include documentation preparation, impact and verification in the implementation and review gates.
+- Reuse approved documents. Record no impact instead of inventing changes.
 
 See [CHANGELOG.md](CHANGELOG.md) for the changes and verification limits.
 
@@ -83,6 +82,8 @@ export HUB="$HOME/ai/kotlin-ai-engineering-toolkit"
     "templates/planning-handoff.md .ai/templates/planning-handoff.md"
     "templates/verification-report.md .ai/templates/verification-report.md"
     "templates/interface-contract.md .ai/templates/interface-contract.md"
+    "templates/architecture.md .ai/templates/architecture.md"
+    "templates/engineering-change-log.md .ai/templates/engineering-change-log.md"
     "templates/AGENTS.md AGENTS.md"
     "templates/copilot-instructions.md .github/copilot-instructions.md"
   )
@@ -159,6 +160,7 @@ Open AGENTS.md in your project. If the copy block skipped it, compare it with th
 - Actual build, test, lint and documentation commands.
 - Toolkit revision, baseline and rule policy paths, and selected rule paths.
 - API contracts, compatibility requirements and approved exceptions.
+- SDD or approved equivalent, applicable IDD, engineering change log and verification evidence paths.
 
 Do not put personal credentials or project secrets in this file. Keep project-specific facts in the project, not in the reusable toolkit.
 
@@ -348,7 +350,7 @@ Use .ai/prompts/ai-visual-verify.md.
 
 For a correction run, approve the scope and iteration limit. The default is three corrections maximum. Compare fresh captures and preserve behavior, accessibility and reference images. Do not claim verified appearance when only code or screenshot metadata was inspected.
 
-Keep project records in the project. Use an [engineering change log](templates/engineering-change-log.md), a derived [management summary](templates/management-change-log.md), and a [commit plan](templates/commit-plan.md) when useful. Do not commit screenshots or confidential fixtures against repository policy.
+Keep project records in the project. Maintain one [engineering change log](templates/engineering-change-log.md) (DOC-020). Use a derived [management summary](templates/management-change-log.md) and a [commit plan](templates/commit-plan.md) when useful. Do not commit screenshots or confidential fixtures against repository policy.
 
 ## Toolkit structure and engineering rules
 
@@ -390,7 +392,9 @@ The canonical definitions are in the baseline and specialist rules. The table is
 
 ### Documentation as part of delivery
 
-Keep affected documents synchronized with the implementation. Verify examples and contracts. Use project-approved forms for controlled documents.
+Maintain an SDD or approved design equivalent and applicable interface contracts (DOC-005). Establish required documents before behavior or design implementation. Update affected documents with the code. Obtain approval for missing documents in PLAN. Record each implementation, defect correction and refactoring task in one engineering change log (DOC-020).
+
+For a design-neutral change, record the reason and evidence for no SDD or IDD impact. Link to existing approved documents and verification reports. Complete the required documentation before acceptance.
 
 | Document | Optional template |
 | --- | --- |
@@ -398,6 +402,7 @@ Keep affected documents synchronized with the implementation. Verify examples an
 | Software design description (SDD) | [architecture.md](templates/architecture.md) |
 | Architecture decision record (ADR) | [adr.md](templates/adr.md) |
 | Interface design description (IDD) | [interface-contract.md](templates/interface-contract.md) |
+| Engineering change log | [engineering-change-log.md](templates/engineering-change-log.md) |
 | Operations and troubleshooting | [operations.md](templates/operations.md) |
 | KDoc | [kdoc.md](templates/kdoc.md) |
 

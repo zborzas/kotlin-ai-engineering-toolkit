@@ -43,6 +43,9 @@ Use actual commands and results.
 - Persistence / protocols / security:
 - Branch / commit / review:
 - Release / risk controls:
-- Maintained engineering records / evidence paths:
+- SDD or approved design equivalent: [actual path, e.g. docs/SDD.md]
+- IDD or approved interface contract, if applicable: [actual path, e.g. docs/IDD.md]
+- Engineering change log: [actual path, e.g. docs/CHANGELOG.md]
+- Verification reports / evidence paths: [actual paths]
 
-Keep approved plans and verification evidence in the project.
+Keep approved plans and verification evidence in the project. Apply DOC-005, DOC-009 and DOC-020 before implementation acceptance.

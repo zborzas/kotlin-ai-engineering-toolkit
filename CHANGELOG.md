@@ -2,6 +2,17 @@
 
 Historical entries describe the toolkit at the indicated version. Not every historical version has a public Git tag or release.
 
+## 1.5.2 — Unreleased
+
+The owner identified missing SDD and change log maintenance in the ToDoPilot workflow. The following change strengthens the documentation acceptance gate.
+
+- Move DOC-005 and DOC-020 from SHOULD to MUST. Require an SDD or approved equivalent, applicable interface contracts and an authoritative engineering log.
+- Require planned creation of missing documents, design-impact review and change log evidence before implementation acceptance.
+- Apply the documentation gate to implementation, defects, refactoring, phased delivery, visual corrections and independent review.
+- Align project forms and portable snapshot instructions. Add smoke specifications E46 through E49.
+
+The candidate preserves all 243 rule IDs and paths (156 MUST, 70 SHOULD, 17 MAY). Initial static validation preserved the rule IDs and paths. Local links and rule references resolved. Four Bash snapshot checks passed with 21 selected files. Final release validation and a live WeatherPilot trial are pending. Do not infer completed trials from the smoke specifications.
+
 ## 1.5.1 — 2026-12-22
 
 - Clarify KOT-011 for cohesive sealed hierarchies and small private implementations.

@@ -29,6 +29,7 @@ Owner / approval status: proposed
 - GREEN: minimum behavior:
 - REFACTOR: approved scope:
 - Verification: actual commands, target/device requirements:
-- Affected documentation / contract checks / QA handoff:
+- SDD / IDD / change log: actual paths, missing documents, planned updates or justified no impact:
+- Documentation checks / QA handoff:
 
 Approval: [human decision, date, authorized scope]
