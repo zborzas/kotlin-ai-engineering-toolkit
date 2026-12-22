@@ -4,7 +4,7 @@ This release contains no executable validator. The checks below are procedures, 
 
 ## Release checks
 
-- [ ] All distributed regular files have the .md extension.
+- [ ] All distributed toolkit content files have the .md extension. Exclude repository support files from portable snapshots.
 - [ ] The hub contains no actual project commands, credentials, actual endpoints, schemas or proprietary project architecture.
 - [ ] Rule IDs occur in one canonical definition only. Check their original priority before a change.
 - [ ] The baseline does not import all specialist rules.
@@ -23,7 +23,7 @@ This release contains no executable validator. The checks below are procedures, 
 - [ ] Ask the assistant to identify ARCH-014 and ARCH-015 from the loaded baseline.
 - [ ] Ask the assistant to open an applicable specialist module. Confirm its source path.
 - [ ] Check that unrelated domain modules, README, setup and changelog do not load automatically.
-- [ ] Confirm that the same baseline loads only once. Confirm that only the requested prompt loads.
+- [ ] Confirm that one baseline loads. Load only the requested workflow, explicitly invoked workflow dependencies and required templates on demand.
 - [ ] Invoke a reusable prompt. Verify that it reads the applicable project context.
 - [ ] Confirm that the PLAN prompt does not change project files.
 - [ ] Verify ARCH-015 and ARCH-016 in the baseline. Verify TEST-014 in the baseline.

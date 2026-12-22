@@ -358,7 +358,7 @@ Keep affected documents synchronized with the implementation. Verify examples an
 | Prompt and template sources | Selected pinned instructions |
 | Version history | Plans, decisions, interfaces and verification evidence |
 
-Load one baseline, AGENTS.md, the applicable specialist rules and the requested prompt. Read templates only when needed. Do not import this README, the setup guide, source references or all modules into every session. Do not omit acceptance evidence to save tokens.
+Load one baseline and AGENTS.md. A project profile lists candidate modules, not mandatory imports. Read only specialist rules applicable to the current task. Load the requested workflow, its invoked workflow dependencies and required templates on demand. Do not import this README, setup, references or all modules into every session. Do not omit acceptance evidence to save tokens.
 
 For personal work, you can install a single home-directory baseline or use a local symbolic link. For team projects, prefer portable snapshots with a reviewed revision. See [setup/README.md](setup/README.md) for details.
 

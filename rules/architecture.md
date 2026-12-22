@@ -1,6 +1,6 @@
 # ARCH — Architecture and contracts
 
-Apply ARCH-014, ARCH-015 and ARCH-016 from the personal baseline. Choose established patterns for demonstrated needs. Examples include Strategy, State, Adapter, Factory and Observer. Do not introduce these patterns without a reason.
+Apply ARCH-014 through ARCH-016. Examples of established patterns: Strategy, State, Adapter, Factory and Observer.
 
 ## MUST
 
