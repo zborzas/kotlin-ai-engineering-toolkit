@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.5.0 — 2026-12-22
+
+This release applies lessons from the Android feasibility pilot with v1.4.0. It preserves all 243 canonical rule IDs, priorities and source paths. The universal baseline changes only its version label.
+
+- Strengthen TEST-010 and the verification form for distinct RED, GREEN and regression evidence.
+- Clarify CONC-003 and CONC-009 for observation loss and older operation results.
+- Refine UI-004, UI-007 and AND-011 for UI states, visual inspection and backup policy.
+- Extend DOC-003 and DOC-012 for evidence provenance and controlled review exports.
+- Compact selected rules, workflows and adapters. Treat profiles as candidate modules.
+- Add smoke scenarios E31 through E37, the [ToDoPilot case study](case-studies/android-todo-pilot.md), [contribution guidance](CONTRIBUTING.md) and the [MIT license](LICENSE.md).
+
+During context optimization, the typical Android implementation selection changed from 3,674 to 3,597 whitespace-delimited words. This selection includes the baseline, eight applicable modules and the implementation prompt. The comparison excludes project-specific content and optional templates. It is not a provider token measurement. Total repository size includes new on-demand documentation.
+
+Release validation: 59 Markdown content files; 18 specialist modules; nine workflows; 243 unique rules (154 MUST, 72 SHOULD, 17 MAY); 37 smoke scenario specifications. Local links, profile module paths, references and rule identity checks passed. The existing repository support file is not toolkit content.
+
+Live client discovery, the new smoke scenarios and full ASD-STE100 conformance remain unverified for this release. The case study preserves the limits of the reported Android results and the independent review.
+
 ## 1.4.0 — 2026-12-22
 
 Integrated reusable patterns from the owner's prior Markdown workflows. Added UI design and reference-driven visual verification modules, a Copilot custom-agent adapter, phased delivery and project review workflows, and optional report, log and commit forms. Added phase gates, evidence reconciliation and device-test policy checks. Expanded interface and data-model KDoc coverage. Preserved existing rule IDs and priorities. No project-specific evidence or identifiers are distributed. The global baseline remains unchanged except for the version. The new workflows have not been run on a live AI client or project.
