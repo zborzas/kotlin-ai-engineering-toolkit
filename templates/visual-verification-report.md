@@ -16,7 +16,7 @@ Authorized exceptions / approved iteration limit:
 
 ## Findings
 
-Use the project severity scale. Record its meaning when it is not self-explanatory.
+Use the approved project severity scale when available. Otherwise use the toolkit RULE-POLICY.md. Record the project scale's meaning when necessary.
 
 | ID | Region / severity | Expected | Observed | Classification | Status / evidence |
 | --- | --- | --- | --- | --- | --- |

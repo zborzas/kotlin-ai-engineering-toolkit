@@ -7,6 +7,8 @@ Historical baseline revision / known limitations:
 
 ## Prioritized findings
 
+Use the severity definitions in the toolkit RULE-POLICY.md. Keep severity separate from rule priority and verification status.
+
 | ID / source ID | Severity | Location or evidence | Observation / effect | Classification | Correction / verification |
 | --- | --- | --- | --- | --- | --- |
 | [ID] | [severity] | [actual] | [finding] | defect / recommendation / decision / unverified | [action] |

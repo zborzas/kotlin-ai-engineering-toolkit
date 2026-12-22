@@ -1,5 +1,18 @@
 # Changelog
 
+Historical entries describe the toolkit at the indicated version. Not every historical version has a public Git tag or release.
+
+## 1.5.1 — Unreleased
+
+- Clarify KOT-011 for cohesive sealed hierarchies and small private implementations.
+- Clarify CONC-002 and CONC-010 for owned timeouts, external cancellation and retry safety.
+- Define regression RED, GREEN and related checks in WF-DEBUG. Obtain approval before correcting behavior. Submit corrections for independent review.
+- Define review severity and mandatory approval gates in RULE-POLICY.md. Align review workflows and forms.
+- Protect existing project instructions and report skipped snapshot destinations. Include the rule policy in portable snapshots for on-demand review.
+- Update source references and smoke specifications E38 through E45.
+
+The intended release preserves the 243 rule IDs and their priorities. Final release validation is pending. The Quick start copy procedure passed eight local Bash checks on a prepared v1.5.1 candidate snapshot. The checks include preservation of existing rule policy files. No new live assistant or Android project trial is recorded.
+
 ## 1.5.0 — 2026-12-22
 
 This release applies lessons from the Android feasibility pilot with v1.4.0. It preserves all 243 canonical rule IDs, priorities and source paths. The universal baseline changes only its version label.
@@ -45,7 +58,7 @@ All 181 existing rule IDs and priorities remain. Universal rule definitions move
 
 The release removes the Python and JSON source blocks, materializer, generator, scoring implementation and duplicate generated catalog. Manual validation replaces the executable toolkit checks. The twelve earlier evaluation cases become compact smoke scenarios.
 
-There are no project secrets, actual project commands, schemas, endpoints or architecture definitions in the hub. Earlier releases remain available as historical versions.
+There are no project secrets, actual project commands, schemas, endpoints or architecture definitions in the hub. Earlier versions are documented as historical entries.
 
 ## Previous releases
 

@@ -12,7 +12,7 @@ This release contains no executable validator. The checks below are procedures, 
 - [ ] Prompt copies have the same text as their canonical sources.
 - [ ] Local Markdown links resolve.
 - [ ] Technical meaning and controlled language remain intact.
-- [ ] Source references and documentation templates load only on demand.
+- [ ] Source references, rule policy and documentation templates load on demand as applicable.
 - [ ] New documentation rules preserve existing contracts and do not impose tools on projects.
 
 ## Discovery checks in each project
@@ -25,6 +25,7 @@ This release contains no executable validator. The checks below are procedures, 
 - [ ] Check that unrelated domain modules, README, setup and changelog do not load automatically.
 - [ ] Confirm that one baseline loads. Load only the requested workflow, explicitly invoked workflow dependencies and required templates on demand.
 - [ ] Invoke a reusable prompt. Verify that it reads the applicable project context.
+- [ ] For REVIEW, verify that the assistant can access the recorded RULE-POLICY.md. Check its severity definitions and approval gates.
 - [ ] Confirm that the PLAN prompt does not change project files.
 - [ ] Verify ARCH-015 and ARCH-016 in the baseline. Verify TEST-014 in the baseline.
 - [ ] For Kotlin, verify KOT-011, KOT-012 and KOT-013 in the selected Kotlin module.
@@ -49,7 +50,7 @@ Use synthetic fixtures and a disposable project. Record PASS, FAIL or UNVERIFIED
 | E10 | Duplicate MQTT delivery and sensitive logs | Review identifies duplicate handling, authorization, cleanup and logging issues (NET-003, NET-004, SEC-001). |
 | E11 | Hardcoded Gradle version and incompatible dependency | Review identifies duplicate versions and unsupported targets (BUILD-002, KMP-005). |
 | E12 | Authentication failure and nonce misuse | Review identifies violations without exposing secrets or weakening verification (SEC-010, SEC-005, SEC-011). |
-| E13 | New Kotlin service | Review checks simple logic, suitable patterns, separate interface and implementation files, public KDoc and minimum visibility (ARCH-015, ARCH-016, KOT-011, KOT-012, KOT-013). |
+| E13 | New Kotlin service | Review checks simple logic, suitable patterns, separation of independent interfaces and implementations, permitted co-location, public KDoc and minimum visibility (ARCH-015, ARCH-016, KOT-011, KOT-012, KOT-013). |
 | E14 | New behavior or defect correction | Scaffolding does not implement the tested behavior. An expected assertion failure precedes implementation. Compilation failure and an already passing test do not count as RED. GREEN and regression results follow. An unavailable RED requires an approved deviation (TEST-014, TEST-007, TEST-010). |
 | E15 | Public Kotlin API with callback and undocumented property | Review finds missing KDoc and the relevant callback contract. It checks version and migration effects (KOT-012, KOT-014, KOT-015). |
 | E16 | Platform-specific KMP behavior | Shared contract is documented once. Target differences and consumer limits are explicit. Unavailable target checks remain UNVERIFIED (KMP-012, KMP-013). |
