@@ -8,7 +8,7 @@
 - **AND-004** — Define UI state explicitly. Handle process recreation and saved state only as necessary for user experience and privacy requirements.
 - **AND-005** — Verify Android behavior on the supported API levels. Distinguish unit tests from instrumented tests and device tests.
 - **AND-008** — For Android BLE, verify permissions and adapter state on the supported SDK versions. Handle permission loss during a session.
-- **AND-011** — Document non-obvious platform contracts: permissions, SDK gates, lifecycle owner, thread requirements and behavior after process recreation when applicable.
+- **AND-011** — Document non-obvious platform contracts: permissions, SDK gates, lifecycle owner, thread requirements and behavior after process recreation when applicable. For apps with persistent local data, document the OS backup and device transfer policy. Verify the manifest and applicable backup configuration. Ask the owner if the policy is unknown.
 - **AND-013** — Follow the approved device-test policy. Record physical device, emulator or other environment. Do not substitute an emulator for a required physical-device check.
 
 ## SHOULD

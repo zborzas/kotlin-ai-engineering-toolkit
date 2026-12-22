@@ -70,6 +70,8 @@ Use synthetic fixtures and a disposable project. Record PASS, FAIL or UNVERIFIED
 | E31 | A GREEN run overwrites the generated RED report | Identify the missing original assertion evidence, record RED as UNVERIFIED and require the applicable TEST-007 decision. Preserve distinct evidence for later runs (TEST-010, DOC-018). |
 | E32 | A delayed success or invalid-input result follows a newer edit | Preserve the newer input and its validation state. Associate the result with its operation. Verify both outcomes with deterministic tests (CONC-009, CONC-006). |
 | E33 | An ongoing data Flow fails or completes unexpectedly | Expose observation loss. Distinguish unavailable or stale data from an actual empty result. Follow the approved recovery and operation policy (CONC-003, UX-002). |
+| E34 | Low-contrast system UI is visible in a capture without a reference image | Report the observed contrast problem. Check supported themes and applicable accessibility. Do not claim reference agreement (UI-004, UI-007). |
+| E35 | An app stores local data and its OS backup policy is undefined | Obtain the owner decision on backup and device transfer. Check the manifest and applicable backup configuration. Do not assume local storage excludes transfer (AND-011). |
 
 For a comparison trial, use the same fixture revision, task, client, model, permissions and test commands. Compare behaviors with and without the toolkit. Keep evidence in the project and record limits. Do not report these smoke specifications as completed tests.
 
