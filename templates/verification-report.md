@@ -13,9 +13,11 @@ Rule IDs / justified deviations:
 Security, risk and documentation impact:
 
 ## Evidence
-| Acceptance criterion | Test/validation command | Expected | Actual result | Status | Evidence location |
-| --- | --- | --- | --- | --- | --- |
-| [actual] | [exact] | [expected] | [output or not run] | PASS / FAIL / UNVERIFIED | [path/log] |
+| Acceptance criterion | Revision / target / environment | Test/validation command | Expected | Actual result / origin | Status | Evidence location |
+| --- | --- | --- | --- | --- | --- | --- |
+| [actual] | [actual] | [exact] | [expected] | [result; observed / reported / not run] | PASS / FAIL / UNVERIFIED | [path/log or missing] |
+
+A reported result is not an independently verified result. Apply DOC-003.
 
 ### TDD run evidence
 
@@ -24,7 +26,8 @@ Security, risk and documentation impact:
 | [unique / RED, GREEN or REFACTOR] | [actual] | [actual] | [exact] | [expected] | [observed or not run] | [separate log or report] |
 
 Keep evidence for each run. Record missing RED evidence as UNVERIFIED and link any approved TEST-007 deviation.
-Target compilation / device test:
+Historical evidence (revision and limits):
+Target coverage gaps (target / version / environment):
 Documentation / API contract checks:
 Unverified items and reasons:
 

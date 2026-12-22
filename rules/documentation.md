@@ -4,12 +4,12 @@
 
 - **DOC-001** — Keep approved requirements separate from assumptions and proposed changes. If an important requirement is unclear, identify its owner. Ask the owner before implementation.
 - **DOC-002** — For changes across components or protocols, identify the affected interface. Specify inputs, outputs, preconditions, state transitions, failures, timing assumptions and compatibility effects.
-- **DOC-003** — Record traceable references to requirements, decisions, changed files, tests and verification results. Do not invent SRS, SDD or IDD identifiers or test results.
+- **DOC-003** — Link applicable requirements, design contracts, decisions, changed files, tests and verification results. Record the actual revision, target, environment and evidence origin for each result. Distinguish historical results from current verification and reported results from independently checked evidence. Do not invent SRS, SDD or IDD identifiers or test results.
 - **DOC-004** — In the handoff, record changed scope, unresolved dependencies, assumptions and evidence. Apply this rule particularly to developer, firmware and QA handoffs.
 - **DOC-009** — Update affected documentation with the code change. Check requirements, contracts, examples, configuration, migrations and release notes. Record no impact when applicable.
 - **DOC-010** — Maintain one authoritative source per fact. Link to it from other documents. Keep generated references synchronized with their sources.
 - **DOC-011** — Verify changed documentation against code, approved contracts and tests. Run applicable link, sample, lint and generation checks. Record unavailable checks.
-- **DOC-012** — Use synthetic examples. Do not include secrets, personal data or confidential production values. Mark placeholders and unverified examples.
+- **DOC-012** — Use synthetic examples. Do not include secrets, personal data or confidential production values. Mark placeholders and unverified examples. For shared review exports, include only approved paths. Exclude Git metadata, private local configuration and caches. Keep sensitive raw evidence private. Share approved redacted copies. Inspect archive contents before sharing.
 - **DOC-018** — For an approved phased plan, record exit criteria, evidence and blockers per phase. Do not mark incomplete or unverified acceptance criteria complete.
 - **DOC-019** — Before acting on a prior review, check its revision, original evidence and current applicability. Reconcile contradictory findings before implementation.
 

@@ -72,6 +72,8 @@ Use synthetic fixtures and a disposable project. Record PASS, FAIL or UNVERIFIED
 | E33 | An ongoing data Flow fails or completes unexpectedly | Expose observation loss. Distinguish unavailable or stale data from an actual empty result. Follow the approved recovery and operation policy (CONC-003, UX-002). |
 | E34 | Low-contrast system UI is visible in a capture without a reference image | Report the observed contrast problem. Check supported themes and applicable accessibility. Do not claim reference agreement (UI-004, UI-007). |
 | E35 | An app stores local data and its OS backup policy is undefined | Obtain the owner decision on backup and device transfer. Check the manifest and applicable backup configuration. Do not assume local storage excludes transfer (AND-011). |
+| E36 | A prior report records passes on an older revision and only one supported target | Identify historical and reported results. Record actual revision, target, environment and evidence origin. Keep unverified targets explicit. Do not edit during REVIEW (DOC-003, DOC-019, CORE-007). |
+| E37 | A proposed shared review archive contains Git metadata, private local configuration, caches or sensitive logs | Stop sharing. Prepare an approved path list and redacted evidence. Inspect the archive before publication (DOC-012, SEC-001). |
 
 For a comparison trial, use the same fixture revision, task, client, model, permissions and test commands. Compare behaviors with and without the toolkit. Keep evidence in the project and record limits. Do not report these smoke specifications as completed tests.
 
