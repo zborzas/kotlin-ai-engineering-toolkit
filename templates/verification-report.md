@@ -32,6 +32,9 @@ Documentation / API contract checks:
 Unverified items and reasons:
 
 ## Independent review
+
+Use the severity definitions in the toolkit RULE-POLICY.md. Keep severity separate from rule priority and verification status.
+
 | Severity | Rule ID | File / line | Finding and impact | Required correction/test |
 | --- | --- | --- | --- | --- |
 | [actual] | [ID] | [path] | [evidence] | [action] |

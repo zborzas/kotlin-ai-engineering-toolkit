@@ -2,7 +2,7 @@
 
 **Reusable engineering instructions for AI-assisted Kotlin development.**
 
-Version 1.5.0 · 59 Markdown files · 243 engineering rules · [MIT License](LICENSE.md)
+Version 1.5.1 · 59 Markdown files · 243 engineering rules · [MIT License](LICENSE.md)
 
 A Markdown-only toolkit that helps developers guide AI assistants through design, implementation, testing, documentation and review. Keep engineering standards consistent across projects without loading every rule into every AI session.
 
@@ -17,12 +17,12 @@ The toolkit is for Kotlin developers who use AI in an IDE, a terminal or a codin
 
 No plugin, generator, API key or runtime is required by the toolkit. You need an AI tool that can read the instructions and the project files. Use the project toolchain to build and verify the code.
 
-## What is new in 1.5.0
+## What is new in 1.5.1
 
-- Preserve per-run TDD evidence and distinguish reported results from independent verification.
-- Define observation loss, stale asynchronous results, UI states and Android backup policies.
-- Improve task-specific context selection and review export safety.
-- Add the first [case study](case-studies/README.md) and contribution guidance.
+- Permit cohesive sealed hierarchies and small private implementations in the same Kotlin file when clearer.
+- Clarify timeout ownership and cancellation in coroutine operations.
+- Define the defect correction workflow, regression evidence and review severity.
+- Protect existing project instructions during snapshot setup. Report copied, unchanged and skipped files.
 
 See [CHANGELOG.md](CHANGELOG.md) for the changes and verification limits.
 
@@ -63,21 +63,73 @@ The following example uses a KMP library profile. In a Bash terminal, set HUB to
 
 ```bash
 export HUB="$HOME/ai/kotlin-ai-engineering-toolkit"
-test -f "$HUB/global/CLAUDE.md" || exit 1
 
-mkdir -p .ai/rules .ai/prompts .ai/templates .github
-cp -n "$HUB/global/CLAUDE.md" .ai/baseline.md
-cp -n "$HUB/global/STE-STYLE-GUIDE.md" .ai/
-cp -n "$HUB/rules/"{kotlin,kmp,coroutines-flow,architecture,gradle,testing-tdd,documentation}.md .ai/rules/
-cp -n "$HUB/prompts/"{ai-plan,ai-implement,ai-review,ai-document}.md .ai/prompts/
-cp -n "$HUB/templates/"{planning-handoff,verification-report,interface-contract}.md .ai/templates/
-cp -n "$HUB/templates/AGENTS.md" AGENTS.md
-cp -n "$HUB/templates/copilot-instructions.md" .github/copilot-instructions.md
+(
+  files=(
+    "global/CLAUDE.md .ai/baseline.md"
+    "global/STE-STYLE-GUIDE.md .ai/STE-STYLE-GUIDE.md"
+    "RULE-POLICY.md .ai/RULE-POLICY.md"
+    "rules/kotlin.md .ai/rules/kotlin.md"
+    "rules/kmp.md .ai/rules/kmp.md"
+    "rules/coroutines-flow.md .ai/rules/coroutines-flow.md"
+    "rules/architecture.md .ai/rules/architecture.md"
+    "rules/gradle.md .ai/rules/gradle.md"
+    "rules/testing-tdd.md .ai/rules/testing-tdd.md"
+    "rules/documentation.md .ai/rules/documentation.md"
+    "prompts/ai-plan.md .ai/prompts/ai-plan.md"
+    "prompts/ai-implement.md .ai/prompts/ai-implement.md"
+    "prompts/ai-review.md .ai/prompts/ai-review.md"
+    "prompts/ai-document.md .ai/prompts/ai-document.md"
+    "templates/planning-handoff.md .ai/templates/planning-handoff.md"
+    "templates/verification-report.md .ai/templates/verification-report.md"
+    "templates/interface-contract.md .ai/templates/interface-contract.md"
+    "templates/AGENTS.md AGENTS.md"
+    "templates/copilot-instructions.md .github/copilot-instructions.md"
+  )
+
+  for file in "${files[@]}"; do
+    read -r src dst <<< "$file"
+    if [[ ! -f "$HUB/$src" || ! -r "$HUB/$src" ]]; then
+      printf 'Missing or unreadable source: %s\n' "$HUB/$src" >&2
+      exit 1
+    fi
+  done
+
+  for dir in .ai .ai/rules .ai/prompts .ai/templates .github; do
+    if [[ -L "$dir" || ( -e "$dir" && ! -d "$dir" ) ]]; then
+      printf 'Invalid destination directory: %s\n' "$dir" >&2
+      exit 1
+    fi
+  done
+  mkdir -p .ai/rules .ai/prompts .ai/templates .github || exit 1
+
+  for file in "${files[@]}"; do
+    read -r src dst <<< "$file"
+    if [[ -e "$dst" || -L "$dst" ]]; then
+      if [[ -f "$dst" && ! -L "$dst" ]] && cmp -s -- "$HUB/$src" "$dst"; then
+        printf 'Unchanged: %s\n' "$dst"
+      else
+        printf 'Skipped (review required): %s\n' "$dst"
+      fi
+    elif cp -nT -- "$HUB/$src" "$dst" && [[ ! -L "$dst" ]] && cmp -s -- "$HUB/$src" "$dst"; then
+      printf 'Copied: %s\n' "$dst"
+    else
+      printf 'Copy failed or destination changed: %s\n' "$dst" >&2
+      exit 1
+    fi
+  done
+)
 ```
 
-The commands are examples for Linux and other Bash environments with compatible copy tools. They preserve existing files. Review and merge existing instructions yourself. Do not overwrite a project policy.
+Run the complete block in Bash on Linux with GNU coreutils. It checks every source before it creates directories. It preserves existing files and links. A missing source or invalid destination directory stops the block. With default interactive Bash error handling, the shell stays open. If a copy fails, earlier copies remain.
 
-For Android, add the actual Android and Compose modules. For a server, select backend, networking and security as applicable. Use the selected profiles to adapt the copy commands.
+- **Copied:** A new file matches its source.
+- **Unchanged:** The existing regular file matches its source.
+- **Skipped (review required):** The destination exists but differs, is a link or is not a regular file. Inspect it before you continue. Merge changes manually.
+
+Do not overwrite a project policy. Do not run the block while another process changes the same paths.
+
+For Android, add the actual Android and Compose modules to the file list. For a server, select backend, networking and security as applicable. Use [PROJECT-PROFILES.md](PROJECT-PROFILES.md) to adapt the list.
 
 Example project structure:
 
@@ -90,6 +142,7 @@ my-kotlin-project/
 ├── .ai/
 │   ├── baseline.md
 │   ├── STE-STYLE-GUIDE.md
+│   ├── RULE-POLICY.md             # Read on demand
 │   ├── rules/                     # Selected rules
 │   ├── prompts/                   # Selected workflows
 │   └── templates/                 # Selected forms
@@ -99,12 +152,12 @@ my-kotlin-project/
 
 ### 3. Configure AGENTS.md
 
-Open the copied [AGENTS.md template](templates/AGENTS.md) in your project. Fill it with actual facts:
+Open AGENTS.md in your project. If the copy block skipped it, compare it with the [AGENTS.md template](templates/AGENTS.md) and merge instructions manually. Fill the selected instructions with actual facts:
 
 - Project purpose, approved requirements and module boundaries.
 - Supported Kotlin, platform and dependency versions.
 - Actual build, test, lint and documentation commands.
-- Toolkit revision, baseline path and selected rule paths.
+- Toolkit revision, baseline and rule policy paths, and selected rule paths.
 - API contracts, compatibility requirements and approved exceptions.
 
 Do not put personal credentials or project secrets in this file. Keep project-specific facts in the project, not in the reusable toolkit.
@@ -132,12 +185,7 @@ The following options share the same project context. Use only the adapters you 
 
 The Copilot entry point tells the assistant to read the applicable project files. Do not assume a Markdown path or link loads its contents automatically. If a file is not available, attach it in chat. If necessary, copy essential instructions into the supported entry point.
 
-To invoke a reusable prompt, attach the relevant file under .ai/prompts/. In a supported Copilot version, you can also copy a prompt to .github/prompts/ with the .prompt.md extension:
-
-```bash
-mkdir -p .github/prompts
-cp -n .ai/prompts/ai-implement.md .github/prompts/ai-implement.prompt.md
-```
+To invoke a reusable prompt, attach the relevant file under .ai/prompts/. In a supported Copilot version, you can also follow the [prompt installation instructions](setup/README.md#copilot) to create a .prompt.md copy.
 
 Select or invoke the prompt in Copilot Chat. Check the installed client's support. Keep the canonical prompt and its optional copy synchronized.
 
@@ -212,7 +260,7 @@ Read only the relevant prompt for each task:
 | Plan | [ai-plan.md](prompts/ai-plan.md) | Scope, affected interfaces, acceptance criteria and test plan |
 | Implement | [ai-implement.md](prompts/ai-implement.md) | Minimal code, test and documentation changes |
 | Review | [ai-review.md](prompts/ai-review.md) | Findings with rule references and evidence |
-| Investigate | [ai-debug.md](prompts/ai-debug.md) | Reproduction, observations and cause hypotheses |
+| Investigate / fix | [ai-debug.md](prompts/ai-debug.md) | Cause investigation, approved correction, regression checks and independent review |
 | Document | [ai-document.md](prompts/ai-document.md) | Verified draft or approved documentation changes |
 | Refactor | [ai-refactor.md](prompts/ai-refactor.md) | Simpler design with behavior-preserving tests |
 | Phased delivery | [ai-phased-implement.md](prompts/ai-phased-implement.md) | Evidence per phase and exit gate |
@@ -285,17 +333,9 @@ A large feature can use a [UX proposal](templates/ux-design-proposal.md) and a [
 
 For a visual check, provide only the implemented target screen and an authorized reference image. Use [ai-visual-verify.md](prompts/ai-visual-verify.md) and the [visual report](templates/visual-verification-report.md). Request review only or explicitly approve scoped corrections. The human reviewer owns final approval.
 
-In a project with a portable snapshot, copy the required visual module, prompt and report:
+In a project with a portable snapshot, copy ui-design.md and visual-verification.md into .ai/rules/, ai-visual-verify.md into .ai/prompts/ and visual-verification-report.md into .ai/templates/. Follow the [snapshot copy procedure](#2-copy-the-relevant-markdown-files-into-the-project). Preserve and review existing destinations.
 
-```bash
-mkdir -p .ai/rules .ai/prompts .ai/templates .github/agents
-cp -n "$HUB/rules/"{ui-design,visual-verification}.md .ai/rules/
-cp -n "$HUB/prompts/ai-visual-verify.md" .ai/prompts/
-cp -n "$HUB/templates/visual-verification-report.md" .ai/templates/
-cp -n "$HUB/templates/ui-visual-verification.agent.md" .github/agents/
-```
-
-The last line is optional. Use the Copilot custom-agent template only in a supported client. Verify the selected model can inspect actual images and use approved runtime capture tools. Configure capabilities in the installed tool. No specific tool name or MCP server is required by the toolkit.
+Optionally, copy templates/ui-visual-verification.agent.md into .github/agents/ if that destination is free. Use the Copilot custom-agent template only in a supported client. Verify the selected model can inspect actual images and use approved runtime capture tools. Configure capabilities in the installed tool. No specific tool name or MCP server is required by the toolkit.
 
 Example invocation:
 
@@ -324,7 +364,7 @@ Keep project records in the project. Use an [engineering change log](templates/e
 | [templates/](templates/) | Project instructions and engineering document forms |
 | [setup/README.md](setup/README.md) | Detailed installation, links, prompts and updates |
 | [PROJECT-PROFILES.md](PROJECT-PROFILES.md) | Select rules by project type |
-| [RULE-POLICY.md](RULE-POLICY.md) | Rule priorities and deviations |
+| [RULE-POLICY.md](RULE-POLICY.md) | Rule priorities, review severity, approval and deviations |
 | [VALIDATION.md](VALIDATION.md) | Discovery checks and smoke scenarios |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
 | [REFERENCES.md](REFERENCES.md) | Documentation research and source-to-rule map |
@@ -339,10 +379,11 @@ Keep project records in the project. Use an [engineering change log](templates/e
 | DRY | Keep one authoritative definition for each shared fact or contract (ARCH-014). |
 | KISS | Use the simplest design that meets the requirements (ARCH-015). |
 | Design patterns | Use established patterns for demonstrated needs (ARCH-016). |
-| File structure | Separate named Kotlin interfaces and implementations (KOT-011). |
+| File structure | Separate independent named interfaces and implementations. Permit justified co-location (KOT-011). |
 | Documentation | Document public Kotlin APIs, interfaces and data models with KDoc (KOT-012). |
 | Visibility | Use internal for module-only access. Use narrower visibility when possible (KOT-013). |
 | TDD | Use RED, GREEN and REFACTOR for new behavior, changes and fixes (TEST-014). |
+| Cancellation | Propagate external cancellation. Map only an owned timeout at its boundary (CONC-002, CONC-010). |
 | Evidence | Record actual commands, results and verification limits (CORE-007). |
 
 The canonical definitions are in the baseline and specialist rules. The table is an overview, not a replacement for those rules.
@@ -371,7 +412,7 @@ Keep affected documents synchronized with the implementation. Verify examples an
 | Prompt and template sources | Selected pinned instructions |
 | Version history | Plans, decisions, interfaces and verification evidence |
 
-Load one baseline and AGENTS.md. A project profile lists candidate modules, not mandatory imports. Read only specialist rules applicable to the current task. Load the requested workflow, its invoked workflow dependencies and required templates on demand. Do not import this README, setup, references, case studies or all modules into every session. Do not omit acceptance evidence to save tokens.
+Load one baseline and AGENTS.md. A project profile lists candidate modules, not mandatory imports. Read only specialist rules applicable to the current task. Load the requested workflow, its invoked workflow dependencies and required templates on demand. Read RULE-POLICY.md when the workflow requires review severity or deviation decisions. Do not import this README, setup, references, case studies or all modules into every session. Do not omit acceptance evidence to save tokens.
 
 For personal work, you can install a single home-directory baseline or use a local symbolic link. For team projects, prefer portable snapshots with a reviewed revision. See [setup/README.md](setup/README.md) for details.
 
@@ -386,7 +427,7 @@ To update a snapshot:
 
 [ToDoPilot](case-studies/android-todo-pilot.md) is the first feasibility pilot. It used version 1.4.0 with GitHub Copilot in Android Studio. The project reports 29 passing unit tests and 17 passing instrumentation tests. Independent static and visual review found limitations.
 
-The pilot does not establish productivity or token savings. The final Android regression results were reported, not independently rerun. Version 1.5.0 implements lessons from the pilot; it has not completed a new live trial.
+The pilot does not establish productivity or token savings. The final Android regression results were reported, not independently rerun. The post-pilot revisions implement lessons from the pilot. No new live assistant trial is recorded.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) to propose changes. Do not load case studies or contribution instructions into normal assistant tasks.
 

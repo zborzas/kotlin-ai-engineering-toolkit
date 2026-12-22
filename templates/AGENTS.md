@@ -16,11 +16,12 @@ Fill with verified project facts. Keep project secrets out of the hub.
 - Profile:
 - Mode: [personal link or portable snapshot]
 - Baseline path:
+- Rule policy path (read on demand):
 - Candidate specialist rules for this project: [exact paths]
 - Prompt / template paths:
 - Approved deviations: [ID, reason, evidence, approval]
 
-Use one baseline. Select specialist rules for the current task, not the entire profile. Load the requested workflow, invoked workflow dependencies and required templates on demand. Ask for unavailable files. Do not assume links load automatically.
+Use one baseline. Select specialist rules for the current task, not the entire profile. Load the requested workflow, invoked workflow dependencies and required templates on demand. Read the rule policy when the workflow requires it. Ask for unavailable files. Do not assume links load automatically.
 
 ## Build and verification
 

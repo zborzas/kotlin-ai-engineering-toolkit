@@ -1,11 +1,12 @@
 # Documentation research — 2026-12-22
 
-This source map supports toolkit v1.3.0. Read a source only for a specific question. Do not import this file into every assistant session.
+This source map began with toolkit v1.3.0 and includes later reference updates. It does not map every toolkit rule to an external source. Read a source only for a specific question. Do not import this file into every assistant session.
 
 The rules are original local engineering policies based on the sources below. The MUST priorities are toolkit choices, not universal vendor mandates. Use the documentation for the project's installed versions.
 
 | Topic and reference | Applied toolkit decisions |
 | --- | --- |
+| [Kotlin coding conventions](https://kotlinlang.org/docs/coding-conventions.html) | KOT-011: separate independent declarations. Permit cohesive sealed hierarchies and small private implementations when clearer. The separation preference is a toolkit policy. |
 | [Kotlin KDoc](https://kotlinlang.org/docs/kotlin-doc.html) and [library documentation](https://kotlinlang.org/docs/api-guidelines-informative-documentation.html) | KOT-012, KOT-014, KOT-016: API purpose, failures, callbacks, examples and links. |
 | [Kotlin compatibility](https://kotlinlang.org/docs/api-guidelines-backward-compatibility.html) | KOT-015: record lifecycle and migration of supported APIs. |
 | [Android Kotlin style](https://developer.android.com/kotlin/style-guide) | KOT-012: coverage of public types and supported extension points. The toolkit retains the stricter public member documentation preference. |
@@ -25,7 +26,7 @@ The rules are original local engineering policies based on the sources below. Th
 
 ## Reusable patterns from prior project work
 
-The owner supplied examples of repository instructions, design proposals, phased plans, visual verification procedures and reports, source reviews, change logs and commit planning. The toolkit extracts only generic engineering patterns. No project identifiers, screenshots, configurations, historical test counts, commands or private report contents are distributed.
+The owner supplied examples of repository instructions, design proposals, phased plans, visual verification procedures and reports, source reviews, change logs and commit planning. The toolkit extracts only generic engineering patterns. No private project identifiers, screenshots, configurations, commands or private report contents from those examples are distributed. The separate [case studies](case-studies/README.md) contain authorized evidence summaries.
 
 | Source or reference | Applied decision |
 | --- | --- |
@@ -33,6 +34,7 @@ The owner supplied examples of repository instructions, design proposals, phased
 | Owner-supplied visual agent, verification plan and findings | VIS-001 through VIS-011, bounded iterations, actual image evidence and human approval. |
 | Owner-supplied source review, logs and commit plan | DOC-019 through DOC-021, review reconciliation and optional project records. |
 | [GitHub Copilot custom-agent configuration](https://docs.github.com/en/copilot/reference/custom-agents-configuration) and [custom agents in IDEs](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-custom-agents) | Optional Markdown adapter. Verify installed client and configure actual tools. |
+| [Kotlin cancellation and timeouts](https://kotlinlang.org/docs/reference/coroutines/cancellation-and-timeouts.html), [withTimeoutOrNull](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/with-timeout-or-null.html) and [runCatching](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/run-catching.html) | CONC-002 and CONC-010: distinguish an owned timeout from external cancellation. Preserve cancellation through generic exception handling. Define retry safety as a local policy. |
 | [Android Flow testing](https://developer.android.com/kotlin/flow/test) | CONC-013: shared test scheduler and an active collector for applicable stateIn sharing policies. |
 
 Project sources differ on whether instrumentation must use a physical device. AND-013 keeps this decision in the project test policy. Emulator evidence does not replace required physical-device verification.

@@ -14,10 +14,10 @@ Set the local path in the following examples. Change it to match your installati
 
 ```sh
 export HUB="$HOME/ai/kotlin-ai-engineering-toolkit"
-test -f "$HUB/global/CLAUDE.md"
+test -r "$HUB/global/CLAUDE.md" && printf 'Hub available\n'
 ```
 
-All commands in this guide are examples for a local shell. They do not run automatically.
+If the check fails, correct HUB before you continue. All commands in this guide are examples for a local shell. They do not run automatically.
 
 ## 2. Install the global baseline
 
@@ -72,7 +72,7 @@ With the shell in the project root, check that .ai-global does not exist. Use th
 ln -s "$HUB" .ai-global
 ```
 
-Record the selected paths in AGENTS.md, for example .ai-global/rules/kmp.md and .ai-global/rules/ble.md. Use the style guide and prompts at their corresponding paths. Do not import the complete hub.
+Record the selected paths in AGENTS.md, for example .ai-global/rules/kmp.md and .ai-global/rules/ble.md. Record .ai-global/RULE-POLICY.md for on-demand review and deviation decisions. Use the style guide and prompts at their corresponding paths. Do not import the complete hub.
 
 Add /.ai-global to the project's local Git exclude file (usually .git/info/exclude). For a shared project, coordinate the ignore policy with the team. Verify that Git does not include the link in a commit.
 
@@ -82,20 +82,11 @@ Local links can fail in IDEs, cloud agents, sandboxes or other computers. Verify
 
 Recommended for collaboration, cloud agents and reproducible CI work.
 
-Create a project-local .ai directory. Copy the applicable Markdown rules into .ai/rules and the style guide into .ai/STE-STYLE-GUIDE.md. Copy the chosen prompt or handoff forms only when needed. For documentation work, select documentation.md and the relevant documentation form. For server work, select backend.md. If personal instructions are unavailable, copy global/CLAUDE.md into .ai/baseline.md.
+Create a project-local .ai directory. Copy the applicable Markdown rules into .ai/rules and the style guide into .ai/STE-STYLE-GUIDE.md. Copy RULE-POLICY.md into .ai/RULE-POLICY.md for on-demand use. Copy the chosen prompt or handoff forms only when needed. For documentation work, select documentation.md and the relevant documentation form. For server work, select backend.md. If personal instructions are unavailable, copy global/CLAUDE.md into .ai/baseline.md.
 
-Example for an empty project context directory:
+Use the [Quick start copy block](../README.md#2-copy-the-relevant-markdown-files-into-the-project). Adapt its source and destination list to the actual project profile. It checks sources, preserves existing destinations and reports files that need review. Merge existing instructions manually.
 
-```sh
-mkdir -p .ai/rules
-cp -n "$HUB/rules/kotlin.md" .ai/rules/
-cp -n "$HUB/rules/kmp.md" .ai/rules/
-cp -n "$HUB/global/STE-STYLE-GUIDE.md" .ai/
-```
-
-Choose the files that match the actual profile. Check each destination before you copy. The non-overwrite option preserves existing files. It does not merge them.
-
-Record the exact hub revision and snapshot paths in AGENTS.md. Commit reviewed snapshots if the team permits. Attach the baseline if no personal baseline is active. For a client with repository-wide instructions only, merge the baseline into its supported entry file after review. Do not attach a second baseline if the same content already loads.
+Record the exact hub revision, rule policy path and snapshot paths in AGENTS.md. Commit reviewed snapshots if the team permits. Attach the baseline if no personal baseline is active. For a client with repository-wide instructions only, merge the baseline into its supported entry file after review. Do not attach a second baseline if the same content already loads.
 
 For updates, copy new versions into a staging directory. Compare the content with the current snapshots. Preserve local approved deviations in AGENTS.md. Merge and record the reviewed hub revision.
 
@@ -113,23 +104,13 @@ The prompts under prompts/ are canonical. There is one source per procedure. Do 
 
 Read the prompt before installation. For a personal command, copy the Markdown file to ~/.claude/commands/. For a project command, use .claude/commands/ in the project. Keep the ai- prefix to reduce name conflicts.
 
-Example for a free destination:
-
-```sh
-mkdir -p "$HOME/.claude/commands"
-cp -n "$HUB/prompts/ai-plan.md" "$HOME/.claude/commands/ai-plan.md"
-```
+For example, copy prompts/ai-plan.md to ~/.claude/commands/ai-plan.md only if the destination does not exist. Create the parent directory if necessary. If the destination exists or is a symbolic link, compare and merge manually.
 
 Use /ai-plan in a compatible client. Copy other selected prompts in the same way. Claude skills are an alternative for new custom commands. If you use skills, keep one canonical instruction source.
 
 ### Copilot
 
-Use .github/prompts/ in the project or the supported personal prompt location in the Customizations editor. Rename the copied file to the .prompt.md extension:
-
-```sh
-mkdir -p .github/prompts
-cp -n "$HUB/prompts/ai-implement.md" .github/prompts/ai-implement.prompt.md
-```
+Use .github/prompts/ in the project or the supported personal prompt location in the Customizations editor. Use the .prompt.md extension. For example, copy prompts/ai-implement.md to .github/prompts/ai-implement.prompt.md only if the destination does not exist. Create the parent directory if necessary. If the destination exists or is a symbolic link, compare and merge manually.
 
 Select or invoke the prompt in the installed IDE. Check that the project context and necessary rules are accessible. The prompt does not grant permission to change files.
 
@@ -137,7 +118,7 @@ Use the live hub source to update copies. Review differences before replacement.
 
 ### Optional visual custom agent
 
-For supported Copilot clients, copy templates/ui-visual-verification.agent.md into the application repository's .github/agents directory. Copy the canonical visual rules, prompt and report into the .ai paths specified by the adapter.
+For supported Copilot clients, copy templates/ui-visual-verification.agent.md into the application repository's .github/agents directory only if the destination is free. Copy the canonical visual rules, prompt and report into the .ai paths specified by the adapter. Preserve existing files and links. Review and merge differences manually.
 
 Configure the available model and permissions in the installed client's agent editor. Verify actual image-inspection and approved runtime-capture capabilities. Do not assume access to tools or production systems. Use the read-only visual prompt directly in other agents.
 

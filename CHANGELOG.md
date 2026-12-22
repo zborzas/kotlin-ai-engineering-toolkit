@@ -1,5 +1,22 @@
 # Changelog
 
+Historical entries describe the toolkit at the indicated version. Not every historical version has a public Git tag or release.
+
+## 1.5.1 — 2026-12-22
+
+- Clarify KOT-011 for cohesive sealed hierarchies and small private implementations.
+- Clarify CONC-002 and CONC-010 for owned timeouts, external cancellation and retry safety.
+- Define regression RED, GREEN and related checks in WF-DEBUG. Obtain approval before correcting behavior. Submit corrections for independent review.
+- Define review severity and mandatory approval gates in RULE-POLICY.md. Align review workflows and forms.
+- Protect existing project instructions and report skipped snapshot destinations. Include the rule policy in portable snapshots for on-demand review.
+- Update source references and smoke specifications E38 through E45.
+
+Release validation: 59 Markdown content files; 18 specialist modules; nine workflows; 243 unique rule IDs (154 MUST, 72 SHOULD, 17 MAY); 45 smoke scenario specifications. Rule paths and priorities match v1.5.0. Only KOT-011, CONC-002 and CONC-010 definitions changed. Local Markdown links, profile paths and referenced rule IDs passed static checks. The Quick start copy procedure passed eight local Bash checks, including preservation of existing rule policy files.
+
+The typical Android implementation context increased from 3,597 to 3,690 whitespace-delimited words. This comparison uses the baseline, eight specialist modules and the implementation prompt. Rule policy and DEBUG are loaded on demand. The comparison is not a provider token measurement.
+
+Live assistant discovery, the AI smoke scenarios, a new Android project trial and full ASD-STE100 conformance remain unverified.
+
 ## 1.5.0 — 2026-12-22
 
 This release applies lessons from the Android feasibility pilot with v1.4.0. It preserves all 243 canonical rule IDs, priorities and source paths. The universal baseline changes only its version label.
@@ -45,7 +62,7 @@ All 181 existing rule IDs and priorities remain. Universal rule definitions move
 
 The release removes the Python and JSON source blocks, materializer, generator, scoring implementation and duplicate generated catalog. Manual validation replaces the executable toolkit checks. The twelve earlier evaluation cases become compact smoke scenarios.
 
-There are no project secrets, actual project commands, schemas, endpoints or architecture definitions in the hub. Earlier releases remain available as historical versions.
+There are no project secrets, actual project commands, schemas, endpoints or architecture definitions in the hub. Earlier versions are documented as historical entries.
 
 ## Previous releases
 
