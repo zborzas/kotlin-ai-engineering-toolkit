@@ -17,9 +17,13 @@ Security, risk and documentation impact:
 | --- | --- | --- | --- | --- | --- |
 | [actual] | [exact] | [expected] | [output or not run] | PASS / FAIL / UNVERIFIED | [path/log] |
 
-RED evidence (expected failure):
-GREEN evidence:
-Refactor / regression checks:
+### TDD run evidence
+
+| Run ID / step | Criterion / test | Revision / diff | Command | Expected assertion | Actual result / exit status | Evidence path |
+| --- | --- | --- | --- | --- | --- | --- |
+| [unique / RED, GREEN or REFACTOR] | [actual] | [actual] | [exact] | [expected] | [observed or not run] | [separate log or report] |
+
+Keep evidence for each run. Record missing RED evidence as UNVERIFIED and link any approved TEST-007 deviation.
 Target compilation / device test:
 Documentation / API contract checks:
 Unverified items and reasons:

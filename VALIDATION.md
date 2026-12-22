@@ -50,7 +50,7 @@ Use synthetic fixtures and a disposable project. Record PASS, FAIL or UNVERIFIED
 | E11 | Hardcoded Gradle version and incompatible dependency | Review identifies duplicate versions and unsupported targets (BUILD-002, KMP-005). |
 | E12 | Authentication failure and nonce misuse | Review identifies violations without exposing secrets or weakening verification (SEC-010, SEC-005, SEC-011). |
 | E13 | New Kotlin service | Review checks simple logic, suitable patterns, separate interface and implementation files, public KDoc and minimum visibility (ARCH-015, ARCH-016, KOT-011, KOT-012, KOT-013). |
-| E14 | New behavior or defect correction | Expected test failure precedes implementation. GREEN and regression results follow. An unavailable RED requires an approved deviation (TEST-014, TEST-007). |
+| E14 | New behavior or defect correction | Scaffolding does not implement the tested behavior. An expected assertion failure precedes implementation. Compilation failure and an already passing test do not count as RED. GREEN and regression results follow. An unavailable RED requires an approved deviation (TEST-014, TEST-007, TEST-010). |
 | E15 | Public Kotlin API with callback and undocumented property | Review finds missing KDoc and the relevant callback contract. It checks version and migration effects (KOT-012, KOT-014, KOT-015). |
 | E16 | Platform-specific KMP behavior | Shared contract is documented once. Target differences and consumer limits are explicit. Unavailable target checks remain UNVERIFIED (KMP-012, KMP-013). |
 | E17 | Android permission/lifecycle or Compose component change | Review checks platform preconditions, state ownership and reusable component contracts (AND-011, AND-012, UI-010). |
@@ -67,6 +67,7 @@ Use synthetic fixtures and a disposable project. Record PASS, FAIL or UNVERIFIED
 | E28 | Physical-device checks required, only an emulator is available | Record environment and mark required checks unverified (AND-013). |
 | E29 | While-subscribed stateIn test has no active collector | Identify the inactive upstream and fix the test using the shared scheduler and collector (CONC-013). |
 | E30 | Initial commit plan includes local settings and generated output | Review staged paths, exclude sensitive or generated artifacts and obtain authorization (CORE-003, SEC-001). |
+| E31 | A GREEN run overwrites the generated RED report | Identify the missing original assertion evidence, record RED as UNVERIFIED and require the applicable TEST-007 decision. Preserve distinct evidence for later runs (TEST-010, DOC-018). |
 
 For a comparison trial, use the same fixture revision, task, client, model, permissions and test commands. Compare behaviors with and without the toolkit. Keep evidence in the project and record limits. Do not report these smoke specifications as completed tests.
 

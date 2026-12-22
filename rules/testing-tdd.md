@@ -7,7 +7,7 @@ Apply TEST-001, TEST-002, TEST-003, TEST-007 and TEST-014 from the personal base
 - **TEST-004** — Use commonTest for shared logic where applicable. Use platform tests for adapters. Use integration tests for boundaries. Use actual devices to verify hardware and lifecycle behavior.
 - **TEST-005** — Use the project's test libraries. Prefer deterministic fakes for stateful protocols. Inject time or the scheduler. Do not use arbitrary delays.
 - **TEST-006** — Where applicable, test errors, cancellation, concurrency, invalid input, retry limits, cleanup, platform boundaries and regressions.
-- **TEST-010** — In a regression report, describe the failing acceptance observation. Record exact RED and GREEN commands and evidence, or why a step could not run.
+- **TEST-010** — Before RED, add only scaffolding necessary to run the test. Do not implement the tested behavior. For RED, GREEN and regression checks, record the criterion, expected assertion, command, revision, actual result and evidence. Preserve evidence for each run. A compilation failure or an already passing test is not behavioral RED. Do not reconstruct missing evidence. Follow TEST-007 when RED is unavailable.
 - **TEST-011** — Do not use mock verification alone as proof of correct protocol state or behavior. Check observable outputs, order and cleanup.
 
 ## SHOULD
