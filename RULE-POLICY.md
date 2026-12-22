@@ -6,9 +6,22 @@ global/CLAUDE.md contains universal rules. rules/ contains specialist rules. Eac
 
 ## Priorities
 
-- MUST: Apply within scope. If verification is impossible, mark UNVERIFIED. A high score does not cancel a violation.
+- MUST: Apply within scope. If verification is impossible, mark UNVERIFIED. Finding severity does not change the rule priority.
 - SHOULD: Use by default. Record important deviations with their reason and evidence.
 - MAY: Use when applicable. Omission is not a failure.
+
+## Review severity
+
+| Severity | Meaning |
+| --- | --- |
+| BLOCKER | A critical defect or unmet mandatory gate prevents continuation, merge or release. |
+| MAJOR | Material impact on required behavior, architecture, compatibility, security or reliability. |
+| MINOR | A localized defect with limited impact. |
+| NOTE | An observation or recommendation without a confirmed defect. |
+
+Classify the impact separately from the rule priority. Mark missing evidence UNVERIFIED, not as an observed defect. An unmet mandatory gate can block progression without a confirmed defect.
+
+Resolve applicable MUST violations or record a permitted, approved deviation. Do not approve a required gate without evidence. The authorized human decides release or merge.
 
 ## Conflicts and authority
 
