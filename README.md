@@ -63,21 +63,72 @@ The following example uses a KMP library profile. In a Bash terminal, set HUB to
 
 ```bash
 export HUB="$HOME/ai/kotlin-ai-engineering-toolkit"
-test -f "$HUB/global/CLAUDE.md" || exit 1
 
-mkdir -p .ai/rules .ai/prompts .ai/templates .github
-cp -n "$HUB/global/CLAUDE.md" .ai/baseline.md
-cp -n "$HUB/global/STE-STYLE-GUIDE.md" .ai/
-cp -n "$HUB/rules/"{kotlin,kmp,coroutines-flow,architecture,gradle,testing-tdd,documentation}.md .ai/rules/
-cp -n "$HUB/prompts/"{ai-plan,ai-implement,ai-review,ai-document}.md .ai/prompts/
-cp -n "$HUB/templates/"{planning-handoff,verification-report,interface-contract}.md .ai/templates/
-cp -n "$HUB/templates/AGENTS.md" AGENTS.md
-cp -n "$HUB/templates/copilot-instructions.md" .github/copilot-instructions.md
+(
+  files=(
+    "global/CLAUDE.md .ai/baseline.md"
+    "global/STE-STYLE-GUIDE.md .ai/STE-STYLE-GUIDE.md"
+    "rules/kotlin.md .ai/rules/kotlin.md"
+    "rules/kmp.md .ai/rules/kmp.md"
+    "rules/coroutines-flow.md .ai/rules/coroutines-flow.md"
+    "rules/architecture.md .ai/rules/architecture.md"
+    "rules/gradle.md .ai/rules/gradle.md"
+    "rules/testing-tdd.md .ai/rules/testing-tdd.md"
+    "rules/documentation.md .ai/rules/documentation.md"
+    "prompts/ai-plan.md .ai/prompts/ai-plan.md"
+    "prompts/ai-implement.md .ai/prompts/ai-implement.md"
+    "prompts/ai-review.md .ai/prompts/ai-review.md"
+    "prompts/ai-document.md .ai/prompts/ai-document.md"
+    "templates/planning-handoff.md .ai/templates/planning-handoff.md"
+    "templates/verification-report.md .ai/templates/verification-report.md"
+    "templates/interface-contract.md .ai/templates/interface-contract.md"
+    "templates/AGENTS.md AGENTS.md"
+    "templates/copilot-instructions.md .github/copilot-instructions.md"
+  )
+
+  for file in "${files[@]}"; do
+    read -r src dst <<< "$file"
+    if [[ ! -f "$HUB/$src" || ! -r "$HUB/$src" ]]; then
+      printf 'Missing or unreadable source: %s\n' "$HUB/$src" >&2
+      exit 1
+    fi
+  done
+
+  for dir in .ai .ai/rules .ai/prompts .ai/templates .github; do
+    if [[ -L "$dir" || ( -e "$dir" && ! -d "$dir" ) ]]; then
+      printf 'Invalid destination directory: %s\n' "$dir" >&2
+      exit 1
+    fi
+  done
+  mkdir -p .ai/rules .ai/prompts .ai/templates .github || exit 1
+
+  for file in "${files[@]}"; do
+    read -r src dst <<< "$file"
+    if [[ -e "$dst" || -L "$dst" ]]; then
+      if [[ -f "$dst" && ! -L "$dst" ]] && cmp -s -- "$HUB/$src" "$dst"; then
+        printf 'Unchanged: %s\n' "$dst"
+      else
+        printf 'Skipped (review required): %s\n' "$dst"
+      fi
+    elif cp -nT -- "$HUB/$src" "$dst" && [[ ! -L "$dst" ]] && cmp -s -- "$HUB/$src" "$dst"; then
+      printf 'Copied: %s\n' "$dst"
+    else
+      printf 'Copy failed or destination changed: %s\n' "$dst" >&2
+      exit 1
+    fi
+  done
+)
 ```
 
-The commands are examples for Linux and other Bash environments with compatible copy tools. They preserve existing files. Review and merge existing instructions yourself. Do not overwrite a project policy.
+Run the complete block in Bash on Linux with GNU coreutils. It checks every source before it creates directories. It preserves existing files and links. A missing source or invalid destination directory stops the block. With default interactive Bash error handling, the shell stays open. If a copy fails, earlier copies remain.
 
-For Android, add the actual Android and Compose modules. For a server, select backend, networking and security as applicable. Use the selected profiles to adapt the copy commands.
+- **Copied:** A new file matches its source.
+- **Unchanged:** The existing regular file matches its source.
+- **Skipped (review required):** The destination exists but differs, is a link or is not a regular file. Inspect it before you continue. Merge changes manually.
+
+Do not overwrite a project policy. Do not run the block while another process changes the same paths.
+
+For Android, add the actual Android and Compose modules to the file list. For a server, select backend, networking and security as applicable. Use [PROJECT-PROFILES.md](PROJECT-PROFILES.md) to adapt the list.
 
 Example project structure:
 
@@ -99,7 +150,7 @@ my-kotlin-project/
 
 ### 3. Configure AGENTS.md
 
-Open the copied [AGENTS.md template](templates/AGENTS.md) in your project. Fill it with actual facts:
+Open AGENTS.md in your project. If the copy block skipped it, compare it with the [AGENTS.md template](templates/AGENTS.md) and merge instructions manually. Fill the selected instructions with actual facts:
 
 - Project purpose, approved requirements and module boundaries.
 - Supported Kotlin, platform and dependency versions.
@@ -132,12 +183,7 @@ The following options share the same project context. Use only the adapters you 
 
 The Copilot entry point tells the assistant to read the applicable project files. Do not assume a Markdown path or link loads its contents automatically. If a file is not available, attach it in chat. If necessary, copy essential instructions into the supported entry point.
 
-To invoke a reusable prompt, attach the relevant file under .ai/prompts/. In a supported Copilot version, you can also copy a prompt to .github/prompts/ with the .prompt.md extension:
-
-```bash
-mkdir -p .github/prompts
-cp -n .ai/prompts/ai-implement.md .github/prompts/ai-implement.prompt.md
-```
+To invoke a reusable prompt, attach the relevant file under .ai/prompts/. In a supported Copilot version, you can also follow the [prompt installation instructions](setup/README.md#copilot) to create a .prompt.md copy.
 
 Select or invoke the prompt in Copilot Chat. Check the installed client's support. Keep the canonical prompt and its optional copy synchronized.
 
@@ -285,17 +331,9 @@ A large feature can use a [UX proposal](templates/ux-design-proposal.md) and a [
 
 For a visual check, provide only the implemented target screen and an authorized reference image. Use [ai-visual-verify.md](prompts/ai-visual-verify.md) and the [visual report](templates/visual-verification-report.md). Request review only or explicitly approve scoped corrections. The human reviewer owns final approval.
 
-In a project with a portable snapshot, copy the required visual module, prompt and report:
+In a project with a portable snapshot, copy ui-design.md and visual-verification.md into .ai/rules/, ai-visual-verify.md into .ai/prompts/ and visual-verification-report.md into .ai/templates/. Follow the [snapshot copy procedure](#2-copy-the-relevant-markdown-files-into-the-project). Preserve and review existing destinations.
 
-```bash
-mkdir -p .ai/rules .ai/prompts .ai/templates .github/agents
-cp -n "$HUB/rules/"{ui-design,visual-verification}.md .ai/rules/
-cp -n "$HUB/prompts/ai-visual-verify.md" .ai/prompts/
-cp -n "$HUB/templates/visual-verification-report.md" .ai/templates/
-cp -n "$HUB/templates/ui-visual-verification.agent.md" .github/agents/
-```
-
-The last line is optional. Use the Copilot custom-agent template only in a supported client. Verify the selected model can inspect actual images and use approved runtime capture tools. Configure capabilities in the installed tool. No specific tool name or MCP server is required by the toolkit.
+Optionally, copy templates/ui-visual-verification.agent.md into .github/agents/ if that destination is free. Use the Copilot custom-agent template only in a supported client. Verify the selected model can inspect actual images and use approved runtime capture tools. Configure capabilities in the installed tool. No specific tool name or MCP server is required by the toolkit.
 
 Example invocation:
 
