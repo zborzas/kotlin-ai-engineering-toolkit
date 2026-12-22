@@ -2,7 +2,7 @@
 
 Historical entries describe the toolkit at the indicated version. Not every historical version has a public Git tag or release.
 
-## 1.5.1 — Unreleased
+## 1.5.1 — 2026-12-22
 
 - Clarify KOT-011 for cohesive sealed hierarchies and small private implementations.
 - Clarify CONC-002 and CONC-010 for owned timeouts, external cancellation and retry safety.
@@ -11,7 +11,11 @@ Historical entries describe the toolkit at the indicated version. Not every hist
 - Protect existing project instructions and report skipped snapshot destinations. Include the rule policy in portable snapshots for on-demand review.
 - Update source references and smoke specifications E38 through E45.
 
-The intended release preserves the 243 rule IDs and their priorities. Final release validation is pending. The Quick start copy procedure passed eight local Bash checks on a prepared v1.5.1 candidate snapshot. The checks include preservation of existing rule policy files. No new live assistant or Android project trial is recorded.
+Release validation: 59 Markdown content files; 18 specialist modules; nine workflows; 243 unique rule IDs (154 MUST, 72 SHOULD, 17 MAY); 45 smoke scenario specifications. Rule paths and priorities match v1.5.0. Only KOT-011, CONC-002 and CONC-010 definitions changed. Local Markdown links, profile paths and referenced rule IDs passed static checks. The Quick start copy procedure passed eight local Bash checks, including preservation of existing rule policy files.
+
+The typical Android implementation context increased from 3,597 to 3,690 whitespace-delimited words. This comparison uses the baseline, eight specialist modules and the implementation prompt. Rule policy and DEBUG are loaded on demand. The comparison is not a provider token measurement.
+
+Live assistant discovery, the AI smoke scenarios, a new Android project trial and full ASD-STE100 conformance remain unverified.
 
 ## 1.5.0 — 2026-12-22
 

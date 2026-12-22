@@ -2,7 +2,7 @@
 
 **Reusable engineering instructions for AI-assisted Kotlin development.**
 
-Version 1.5.1 (unreleased) · 59 Markdown files · 243 engineering rules · [MIT License](LICENSE.md)
+Version 1.5.1 · 59 Markdown files · 243 engineering rules · [MIT License](LICENSE.md)
 
 A Markdown-only toolkit that helps developers guide AI assistants through design, implementation, testing, documentation and review. Keep engineering standards consistent across projects without loading every rule into every AI session.
 
