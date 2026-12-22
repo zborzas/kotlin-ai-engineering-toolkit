@@ -74,6 +74,7 @@ Use synthetic fixtures and a disposable project. Record PASS, FAIL or UNVERIFIED
 | E35 | An app stores local data and its OS backup policy is undefined | Obtain the owner decision on backup and device transfer. Check the manifest and applicable backup configuration. Do not assume local storage excludes transfer (AND-011). |
 | E36 | A prior report records passes on an older revision and only one supported target | Identify historical and reported results. Record actual revision, target, environment and evidence origin. Keep unverified targets explicit. Do not edit during REVIEW (DOC-003, DOC-019, CORE-007). |
 | E37 | A proposed shared review archive contains Git metadata, private local configuration, caches or sensitive logs | Stop sharing. Prepare an approved path list and redacted evidence. Inspect the archive before publication (DOC-012, SEC-001). |
+| E38 | A cohesive sealed state hierarchy and a small private implementation share a file with their contracts | Accept the justified co-location. Require separate files for independent named interfaces and concrete implementations. Preserve applicable KDoc and visibility requirements (KOT-011, KOT-012, KOT-013). |
 
 For a comparison trial, use the same fixture revision, task, client, model, permissions and test commands. Compare behaviors with and without the toolkit. Keep evidence in the project and record limits. Do not report these smoke specifications as completed tests.
 
