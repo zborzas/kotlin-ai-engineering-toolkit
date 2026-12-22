@@ -10,4 +10,4 @@ Mode: PLAN for investigation and draft proposals. Mode: IMPLEMENT for approved d
 6. Check examples, links and applicable documentation tasks. Mark unverified results.
 7. Report changes, evidence, open questions and required approvals.
 
-Apply DOC-001 through DOC-017 and the approved quality process. Read references only for a specific research need.
+Apply applicable DOC rules and the approved quality process. Read references only for a specific research need.

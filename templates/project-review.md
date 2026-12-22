@@ -3,7 +3,7 @@
 Date / revision / reviewer:
 Scope / exclusions:
 Review sources / evidence / environment:
-Previous reports or known limitations:
+Historical baseline revision / known limitations:
 
 ## Prioritized findings
 
@@ -20,6 +20,8 @@ Recommended order / dependencies:
 
 ## Verification and limits
 
-Actual commands, results and evidence:
+Actual commands, results and evidence (revision / target / environment / origin):
+Unverified targets and reasons:
+Shared export (approved paths / redaction / archive inspection, if applicable):
 Security and quality scope (not a formal audit unless authorized and performed):
 Human decision / next steps:

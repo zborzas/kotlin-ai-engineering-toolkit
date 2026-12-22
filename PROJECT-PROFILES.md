@@ -2,7 +2,7 @@
 
 These are reusable profile suggestions. They contain no actual project architecture, build commands, device parameters or data.
 
-The personal baseline applies to all profiles. Select specialist modules by task and record the selection in the project AGENTS.md. Read only the applicable modules during a task.
+The personal baseline applies to all profiles. Record candidate modules in AGENTS.md. Select only modules applicable to the current task. A profile is not an import list.
 
 | Profile | Typical modules under rules/ |
 | --- | --- |

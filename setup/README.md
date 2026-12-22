@@ -8,7 +8,7 @@ The hub is the source of reusable instructions. Project repositories contain loc
 
 Extract the release into an empty directory such as ~/ai/kotlin-ai-engineering-toolkit. Initialize Git only if this directory is not already a repository. Select a private remote and an approved license before you publish.
 
-Use the release files as the initial source. Commit the reviewed Markdown files. Tag the approved release v1.4.0. Do not commit confidential project data or credentials.
+Use the release files as the initial source. Commit the reviewed Markdown files. Tag the approved release version. Do not commit confidential project data or credentials.
 
 Set the local path in the following examples. Change it to match your installation:
 

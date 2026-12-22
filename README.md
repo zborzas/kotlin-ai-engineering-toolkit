@@ -2,7 +2,7 @@
 
 **Reusable engineering instructions for AI-assisted Kotlin development.**
 
-Version 1.4.0 · 55 Markdown files · 243 engineering rules
+Version 1.5.0 · 59 Markdown files · 243 engineering rules · [MIT License](LICENSE.md)
 
 A Markdown-only toolkit that helps developers guide AI assistants through design, implementation, testing, documentation and review. Keep engineering standards consistent across projects without loading every rule into every AI session.
 
@@ -17,6 +17,15 @@ The toolkit is for Kotlin developers who use AI in an IDE, a terminal or a codin
 
 No plugin, generator, API key or runtime is required by the toolkit. You need an AI tool that can read the instructions and the project files. Use the project toolchain to build and verify the code.
 
+## What is new in 1.5.0
+
+- Preserve per-run TDD evidence and distinguish reported results from independent verification.
+- Define observation loss, stale asynchronous results, UI states and Android backup policies.
+- Improve task-specific context selection and review export safety.
+- Add the first [case study](case-studies/README.md) and contribution guidance.
+
+See [CHANGELOG.md](CHANGELOG.md) for the changes and verification limits.
+
 ## Contents
 
 - [Quick start](#quick-start)
@@ -26,7 +35,8 @@ No plugin, generator, API key or runtime is required by the toolkit. You need an
 - [Visual verification and phased delivery](#visual-verification-and-phased-delivery)
 - [Toolkit structure and engineering rules](#toolkit-structure-and-engineering-rules)
 - [Context management and updates](#context-management-and-updates)
-- [Limitations, credit and references](#limitations-credit-and-references)
+- [Case studies and contributions](#case-studies-and-contributions)
+- [Limitations, license and references](#limitations-license-and-references)
 
 ## Quick start
 
@@ -318,6 +328,9 @@ Keep project records in the project. Use an [engineering change log](templates/e
 | [VALIDATION.md](VALIDATION.md) | Discovery checks and smoke scenarios |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
 | [REFERENCES.md](REFERENCES.md) | Documentation research and source-to-rule map |
+| [case-studies/](case-studies/) | Exploratory evaluations; read on demand |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Contribution and review procedure |
+| [LICENSE.md](LICENSE.md) | MIT license |
 
 ### Core principles
 
@@ -358,7 +371,7 @@ Keep affected documents synchronized with the implementation. Verify examples an
 | Prompt and template sources | Selected pinned instructions |
 | Version history | Plans, decisions, interfaces and verification evidence |
 
-Load one baseline, AGENTS.md, the applicable specialist rules and the requested prompt. Read templates only when needed. Do not import this README, the setup guide, source references or all modules into every session. Do not omit acceptance evidence to save tokens.
+Load one baseline and AGENTS.md. A project profile lists candidate modules, not mandatory imports. Read only specialist rules applicable to the current task. Load the requested workflow, its invoked workflow dependencies and required templates on demand. Do not import this README, setup, references, case studies or all modules into every session. Do not omit acceptance evidence to save tokens.
 
 For personal work, you can install a single home-directory baseline or use a local symbolic link. For team projects, prefer portable snapshots with a reviewed revision. See [setup/README.md](setup/README.md) for details.
 
@@ -369,11 +382,19 @@ To update a snapshot:
 3. Merge the selected changes. Record the reviewed revision in AGENTS.md.
 4. Run the applicable discovery and smoke checks in [VALIDATION.md](VALIDATION.md).
 
-## Limitations, credit and references
+## Case studies and contributions
+
+[ToDoPilot](case-studies/android-todo-pilot.md) is the first feasibility pilot. It used version 1.4.0 with GitHub Copilot in Android Studio. The project reports 29 passing unit tests and 17 passing instrumentation tests. Independent static and visual review found limitations.
+
+The pilot does not establish productivity or token savings. The final Android regression results were reported, not independently rerun. Version 1.5.0 implements lessons from the pilot; it has not completed a new live trial.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) to propose changes. Do not load case studies or contribution instructions into normal assistant tasks.
+
+## Limitations, license and references
 
 AI instructions guide behavior. They do not replace permissions, tests, continuous integration, code review or formal approval. Actual client and project verification depends on the installed tools. The toolkit follows ASD-STE100 writing principles. Full dictionary and publication conformance has not been verified. The optional medical software rules do not establish regulatory compliance.
 
-**License:** The repository owner has not selected a license for this release.
+**License:** [MIT](LICENSE.md).
 
 ### AI tool documentation
 

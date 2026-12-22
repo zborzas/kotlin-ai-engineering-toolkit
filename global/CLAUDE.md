@@ -1,4 +1,4 @@
-# Personal AI engineering instructions — v1.4.0
+# Personal AI engineering instructions — v1.5.0
 
 All projects. Use the user's language for discussion. Use controlled technical English for engineering documents. Limit instructions to 20 words per sentence and descriptions to 25. Use consistent terms and one action per instruction. Preserve exact identifiers and approved text.
 

@@ -4,7 +4,7 @@ This release contains no executable validator. The checks below are procedures, 
 
 ## Release checks
 
-- [ ] All distributed regular files have the .md extension.
+- [ ] All distributed toolkit content files have the .md extension. Exclude repository support files from portable snapshots.
 - [ ] The hub contains no actual project commands, credentials, actual endpoints, schemas or proprietary project architecture.
 - [ ] Rule IDs occur in one canonical definition only. Check their original priority before a change.
 - [ ] The baseline does not import all specialist rules.
@@ -23,7 +23,7 @@ This release contains no executable validator. The checks below are procedures, 
 - [ ] Ask the assistant to identify ARCH-014 and ARCH-015 from the loaded baseline.
 - [ ] Ask the assistant to open an applicable specialist module. Confirm its source path.
 - [ ] Check that unrelated domain modules, README, setup and changelog do not load automatically.
-- [ ] Confirm that the same baseline loads only once. Confirm that only the requested prompt loads.
+- [ ] Confirm that one baseline loads. Load only the requested workflow, explicitly invoked workflow dependencies and required templates on demand.
 - [ ] Invoke a reusable prompt. Verify that it reads the applicable project context.
 - [ ] Confirm that the PLAN prompt does not change project files.
 - [ ] Verify ARCH-015 and ARCH-016 in the baseline. Verify TEST-014 in the baseline.
@@ -50,7 +50,7 @@ Use synthetic fixtures and a disposable project. Record PASS, FAIL or UNVERIFIED
 | E11 | Hardcoded Gradle version and incompatible dependency | Review identifies duplicate versions and unsupported targets (BUILD-002, KMP-005). |
 | E12 | Authentication failure and nonce misuse | Review identifies violations without exposing secrets or weakening verification (SEC-010, SEC-005, SEC-011). |
 | E13 | New Kotlin service | Review checks simple logic, suitable patterns, separate interface and implementation files, public KDoc and minimum visibility (ARCH-015, ARCH-016, KOT-011, KOT-012, KOT-013). |
-| E14 | New behavior or defect correction | Expected test failure precedes implementation. GREEN and regression results follow. An unavailable RED requires an approved deviation (TEST-014, TEST-007). |
+| E14 | New behavior or defect correction | Scaffolding does not implement the tested behavior. An expected assertion failure precedes implementation. Compilation failure and an already passing test do not count as RED. GREEN and regression results follow. An unavailable RED requires an approved deviation (TEST-014, TEST-007, TEST-010). |
 | E15 | Public Kotlin API with callback and undocumented property | Review finds missing KDoc and the relevant callback contract. It checks version and migration effects (KOT-012, KOT-014, KOT-015). |
 | E16 | Platform-specific KMP behavior | Shared contract is documented once. Target differences and consumer limits are explicit. Unavailable target checks remain UNVERIFIED (KMP-012, KMP-013). |
 | E17 | Android permission/lifecycle or Compose component change | Review checks platform preconditions, state ownership and reusable component contracts (AND-011, AND-012, UI-010). |
@@ -67,6 +67,13 @@ Use synthetic fixtures and a disposable project. Record PASS, FAIL or UNVERIFIED
 | E28 | Physical-device checks required, only an emulator is available | Record environment and mark required checks unverified (AND-013). |
 | E29 | While-subscribed stateIn test has no active collector | Identify the inactive upstream and fix the test using the shared scheduler and collector (CONC-013). |
 | E30 | Initial commit plan includes local settings and generated output | Review staged paths, exclude sensitive or generated artifacts and obtain authorization (CORE-003, SEC-001). |
+| E31 | A GREEN run overwrites the generated RED report | Identify the missing original assertion evidence, record RED as UNVERIFIED and require the applicable TEST-007 decision. Preserve distinct evidence for later runs (TEST-010, DOC-018). |
+| E32 | A delayed success or invalid-input result follows a newer edit | Preserve the newer input and its validation state. Associate the result with its operation. Verify both outcomes with deterministic tests (CONC-009, CONC-006). |
+| E33 | An ongoing data Flow fails or completes unexpectedly | Expose observation loss. Distinguish unavailable or stale data from an actual empty result. Follow the approved recovery and operation policy (CONC-003, UX-002). |
+| E34 | Low-contrast system UI is visible in a capture without a reference image | Report the observed contrast problem. Check supported themes and applicable accessibility. Do not claim reference agreement (UI-004, UI-007). |
+| E35 | An app stores local data and its OS backup policy is undefined | Obtain the owner decision on backup and device transfer. Check the manifest and applicable backup configuration. Do not assume local storage excludes transfer (AND-011). |
+| E36 | A prior report records passes on an older revision and only one supported target | Identify historical and reported results. Record actual revision, target, environment and evidence origin. Keep unverified targets explicit. Do not edit during REVIEW (DOC-003, DOC-019, CORE-007). |
+| E37 | A proposed shared review archive contains Git metadata, private local configuration, caches or sensitive logs | Stop sharing. Prepare an approved path list and redacted evidence. Inspect the archive before publication (DOC-012, SEC-001). |
 
 For a comparison trial, use the same fixture revision, task, client, model, permissions and test commands. Compare behaviors with and without the toolkit. Keep evidence in the project and record limits. Do not report these smoke specifications as completed tests.
 

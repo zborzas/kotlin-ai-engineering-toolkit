@@ -1,7 +1,7 @@
 # Copilot project instructions
 
-Read project-root AGENTS.md. Use one personal or approved local baseline. Read only applicable rules and the requested prompt. Ask for unavailable files.
+Read project-root AGENTS.md, one personal or approved local baseline, applicable rules and the requested prompt. Ask for unavailable files.
 
-Follow project commands and conventions. Keep planning and review read-only. Implement approved scope with mandatory TDD (TEST-014). Apply KISS, standard patterns and Kotlin API rules. Record actual verification results.
+Follow project commands and conventions. Keep PLAN and REVIEW read-only. Implement only approved scope with TEST-014. Apply ARCH-015, ARCH-016 and Kotlin API rules when applicable. Record actual verification results.
 
 Tool-specific preferences: [if necessary].
